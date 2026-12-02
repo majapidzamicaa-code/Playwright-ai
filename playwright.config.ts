@@ -27,14 +27,18 @@ export default defineConfig({
   workers: process.env.CI ? 1 : 2, // lokalo 2 workes umesto 4
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
+  //timeout: 60_000,              // ceo test: 60s (default 30s)
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-    navigationTimeout: 30_000,  // page.goto može da traje do 30s
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    headless : false,
+    navigationTimeout: 60_000,  // page.goto može da traje do 30s
     actionTimeout: 15_000,      // click, fill... do 15s
   },
 
