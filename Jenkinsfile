@@ -10,9 +10,10 @@ pipeline {
     }
 
     environment {
-        CI = 'true'
-        ENV = "${params.TEST_ENV}"
-    }
+         CI = 'true'
+         ENV = "${params.TEST_ENV}"
+         PATH = "/usr/local/bin:/opt/homebrew/bin:${env.PATH}"
+}
 
     stages {
 
