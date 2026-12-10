@@ -4,9 +4,15 @@ import { defineConfig, devices } from '@playwright/test';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+dotenv.config()
+
+import path from 'path';
+const ENV_NAME = process.env.ENV || 'prod'
+
+dotenv.config({
+    path: path.join(__dirname, "testdata", `${ENV_NAME}.env`)
+})
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -26,7 +32,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : 2, // lokalo 2 workes umesto 4
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [['html'],['line'],['allure-playwright']],
   //timeout: 60_000,              // ceo test: 60s (default 30s)
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
@@ -37,7 +43,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    headless : false,
+    headless: !!process.env.CI,
     navigationTimeout: 60_000,  // page.goto može da traje do 30s
     actionTimeout: 15_000,      // click, fill... do 15s
   },

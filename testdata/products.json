@@ -1,0 +1,20 @@
+[
+    {
+        "url": "https://rahulshettyacademy.com/client",
+        "username": "marija.qa.playwright@example.com",
+        "password": "Playwright@123",
+        "productName": "ADIDAS ORIGINAL"
+    },
+    {
+        "url": "https://rahulshettyacademy.com/client",
+        "username": "marija.qa.playwright@example.com",
+        "password": "Playwright@123",
+        "productName": "ZARA COAT 3"
+    },
+    {
+        "url": "https://rahulshettyacademy.com/client",
+        "username": "marija.qa.playwright@example.com",
+        "password": "Playwright@123",
+        "productName": "iphone 13 pro"
+    }
+]
