@@ -24,9 +24,9 @@ pipeline {
             }
         }
 
-        stage('Run Playwright tests') {
+        stage('Run Playwright tests and AI-generated tests') {
             steps {
-                sh 'npm run regressionTest'
+                sh 'npm run test:ci'
             }
         }
     }
