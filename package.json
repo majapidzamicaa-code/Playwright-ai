@@ -11,7 +11,8 @@
     "smokeTest:qa": "ENV=qa npx playwright test -g @smoke",
     "regressionTest": "npx playwright test -g @regression",
     "aiLoginTest": "npx playwright test -g @ai-generated",
-    "aiCheckoutTest": "npx playwright test -g @ai-saucedemo"
+    "aiCheckoutTest": "npx playwright test -g @ai-saucedemo",
+    "test:ci": "npx playwright test -g \"@regression|@ai-generated|@ai-saucedemo\""
   },
   "keywords": [],
   "author": "",
