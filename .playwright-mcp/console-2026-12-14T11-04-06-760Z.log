@@ -1,0 +1,5 @@
+[      17ms] [LOG] JQMIGRATE: Migrate is installed, version 3.6.0 @ https://practicetestautomation.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0:1
+[      22ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://practicetestautomation.com/practice-test-login/:0
+[    5354ms] [LOG] JQMIGRATE: Migrate is installed, version 3.6.0 @ https://practicetestautomation.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0:1
+[   10072ms] [LOG] JQMIGRATE: Migrate is installed, version 3.6.0 @ https://practicetestautomation.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0:1
+[   10078ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://practicetestautomation.com/practice-test-login/:0

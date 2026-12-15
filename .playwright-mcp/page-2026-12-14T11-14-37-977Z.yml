@@ -1,0 +1,83 @@
+- generic [active] [ref=f6e1]:
+  - link "Press \"Enter\" to skip to content" [ref=f6e2] [cursor=pointer]:
+    - /url: "#main-container"
+  - generic [ref=f6e4]:
+    - banner [ref=f6e5]:
+      - generic [ref=f6e6]:
+        - generic:
+          - navigation
+      - link [ref=f6e10] [cursor=pointer]:
+        - /url: https://practicetestautomation.com/
+        - img "Practice Test Automation" [ref=f6e11]
+      - navigation [ref=f6e16]:
+        - navigation [ref=f6e17]:
+          - list [ref=f6e18]:
+            - listitem [ref=f6e19]:
+              - link "Home" [ref=f6e20] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/
+            - listitem [ref=f6e21]:
+              - link "Practice" [ref=f6e22] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/practice/
+            - listitem [ref=f6e23]:
+              - link "Courses" [ref=f6e24] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/courses/
+            - listitem [ref=f6e25]:
+              - link "AI Workshop" [ref=f6e26] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/workshop
+            - listitem [ref=f6e27]:
+              - link "Blog" [ref=f6e28] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/blog/
+            - listitem [ref=f6e29]:
+              - link "Contact" [ref=f6e30] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/contact/
+    - main [ref=f6e31]:
+      - generic [ref=f6e32]:
+        - heading "Test login" [level=2] [ref=f6e33]
+        - list [ref=f6e34]:
+          - listitem [ref=f6e35]: This is a simple Login page. Students can use this page to practice writing simple positive and negative LogIn tests. Login functionality is something that most of the test automation engineers need to automate.
+          - listitem [ref=f6e36]: "Use next credentials to execute Login: Username: student Password: Password123"
+        - generic [ref=f6e37]:
+          - generic [ref=f6e38]:
+            - text: Username
+            - textbox "Username" [ref=f6e39]
+          - generic [ref=f6e40]:
+            - text: Password
+            - textbox "Password" [ref=f6e41]
+          - button "Submit" [ref=f6e42] [cursor=pointer]
+        - generic [ref=f6e43]: Your username is invalid!
+        - separator [ref=f6e44]
+        - 'heading "Test case 1: Positive LogIn test" [level=5] [ref=f6e45]'
+        - list [ref=f6e46]:
+          - listitem [ref=f6e47]: Open page
+          - listitem [ref=f6e48]: Type username student into Username field
+          - listitem [ref=f6e49]: Type password Password123 into Password field
+          - listitem [ref=f6e50]: Push Submit button
+          - listitem [ref=f6e51]: Verify new page URL contains practicetestautomation.com/logged-in-successfully/
+          - listitem [ref=f6e52]: Verify new page contains expected text ('Congratulations' or 'successfully logged in')
+          - listitem [ref=f6e53]: Verify button Log out is displayed on the new page
+        - separator [ref=f6e54]
+        - 'heading "Test case 2: Negative username test" [level=5] [ref=f6e55]'
+        - list [ref=f6e56]:
+          - listitem [ref=f6e57]: Open page
+          - listitem [ref=f6e58]: Type username incorrectUser into Username field
+          - listitem [ref=f6e59]: Type password Password123 into Password field
+          - listitem [ref=f6e60]: Push Submit button
+          - listitem [ref=f6e61]: Verify error message is displayed
+          - listitem [ref=f6e62]: Verify error message text is Your username is invalid!
+        - separator [ref=f6e63]
+        - 'heading "Test case 3: Negative password test" [level=5] [ref=f6e64]'
+        - list [ref=f6e65]:
+          - listitem [ref=f6e66]: Open page
+          - listitem [ref=f6e67]: Type username student into Username field
+          - listitem [ref=f6e68]: Type password incorrectPassword into Password field
+          - listitem [ref=f6e69]: Push Submit button
+          - listitem [ref=f6e70]: Verify error message is displayed
+          - listitem [ref=f6e71]: Verify error message text is Your password is invalid!
+    - contentinfo:
+      - generic [ref=f6e73]:
+        - text: © Copyright 2020
+        - link "Practice Test Automation." [ref=f6e74] [cursor=pointer]:
+          - /url: https://practicetestautomation.com/
+        - text: All rights reserved |
+        - link "Privacy Policy" [ref=f6e75] [cursor=pointer]:
+          - /url: https://practicetestautomation.com/privacy-policy/

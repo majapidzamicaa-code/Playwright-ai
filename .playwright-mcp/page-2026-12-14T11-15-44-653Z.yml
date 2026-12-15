@@ -1,0 +1,49 @@
+- generic [active] [ref=f9e1]:
+  - link "Press \"Enter\" to skip to content" [ref=f9e2] [cursor=pointer]:
+    - /url: "#main-container"
+  - generic [ref=f9e4]:
+    - banner [ref=f9e5]:
+      - generic [ref=f9e6]:
+        - generic:
+          - navigation
+      - link [ref=f9e10] [cursor=pointer]:
+        - /url: https://practicetestautomation.com/
+        - img "Practice Test Automation" [ref=f9e11]
+      - navigation [ref=f9e16]:
+        - navigation [ref=f9e17]:
+          - list [ref=f9e18]:
+            - listitem [ref=f9e19]:
+              - link "Home" [ref=f9e20] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/
+            - listitem [ref=f9e21]:
+              - link "Practice" [ref=f9e22] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/practice/
+            - listitem [ref=f9e23]:
+              - link "Courses" [ref=f9e24] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/courses/
+            - listitem [ref=f9e25]:
+              - link "AI Workshop" [ref=f9e26] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/workshop
+            - listitem [ref=f9e27]:
+              - link "Blog" [ref=f9e28] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/blog/
+            - listitem [ref=f9e29]:
+              - link "Contact" [ref=f9e30] [cursor=pointer]:
+                - /url: https://practicetestautomation.com/contact/
+    - main [ref=f9e31]:
+      - article [ref=f9e34]:
+        - heading "Logged In Successfully" [level=1] [ref=f9e36]
+        - generic [ref=f9e37]:
+          - paragraph [ref=f9e38]:
+            - strong [ref=f9e39]: Congratulations student. You successfully logged in!
+          - link "Log out" [ref=f9e43] [cursor=pointer]:
+            - /url: https://practicetestautomation.com/practice-test-login/
+          - paragraph
+    - contentinfo:
+      - generic [ref=f9e45]:
+        - text: © Copyright 2020
+        - link "Practice Test Automation." [ref=f9e46] [cursor=pointer]:
+          - /url: https://practicetestautomation.com/
+        - text: All rights reserved |
+        - link "Privacy Policy" [ref=f9e47] [cursor=pointer]:
+          - /url: https://practicetestautomation.com/privacy-policy/

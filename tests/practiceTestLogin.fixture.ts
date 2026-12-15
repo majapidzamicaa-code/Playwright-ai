@@ -12,11 +12,9 @@ export const test = base.extend<LoginFixtures>({
         const loginPage = new PracticeTestLoginPage(page)
 
         await loginPage.navigate()
-
-        await loginPage.loginIntoApplication(
-            "student",
-            "Password123"
-        )
+        await loginPage.enterUsername("student")
+        await loginPage.enterPassword("Password123")
+        await loginPage.clickSubmit()
 
         await use(loginPage)
 
