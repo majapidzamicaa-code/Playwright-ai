@@ -36,6 +36,21 @@ pipeline {
             archiveArtifacts artifacts:
                 'playwright-report/**,allure-results/**,test-results/**',
                 allowEmptyArchive: true
+
+            publishHTML(target: [
+            reportDir: 'playwright-report',
+            reportFiles: 'index.html',
+            reportName: 'Playwright Report',
+            keepAll: true,
+            alwaysLinkToLastBuild: true,
+            allowMissing: false
+        ])
+
+        allure(
+            includeProperties: false,
+            jdk: '',
+            results: [[path: 'allure-results']]
+        )
         }
     }
 }
