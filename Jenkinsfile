@@ -47,7 +47,7 @@ pipeline {
         ])
 
         allure(
-            commandline: 'Allure2',
+            commandline: 'Allure',
             includeProperties: false,
             jdk: '',
             results: [[path: 'allure-results']]
