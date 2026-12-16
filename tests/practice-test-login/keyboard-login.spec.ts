@@ -4,11 +4,11 @@ import { practiceTestLoginData } from './practice-test-login.data'
 
 const enterFocusCases = [
     {
-        title: '12. Enter key submission from Username',
+        title: 'TC12 - Characterize Enter key behavior from username',
         roleName: 'Username'
     },
     {
-        title: '13. Enter key submission from Password',
+        title: 'TC13 - Characterize Enter key behavior from password',
         roleName: 'Password'
     }
 ]
@@ -25,7 +25,14 @@ test.describe('Keyboard login', { tag: '@ai-generated' }, () => {
         test(scenario.title, async ({ page }) => {
             await loginPage.enterUsername(practiceTestLoginData.validUsername)
             await loginPage.enterPassword(practiceTestLoginData.validPassword)
-            await page.getByRole('textbox', { name: scenario.roleName }).press('Enter')
+            await expect(page.locator('#username')).toHaveValue(practiceTestLoginData.validUsername)
+            await expect(page.locator('#password')).toHaveValue(practiceTestLoginData.validPassword)
+            if (scenario.roleName === 'Username') {
+                await loginPage.pressEnterOnUsername()
+            } else {
+                await loginPage.pressEnterOnPassword()
+            }
+            // Observed behavior in the plan, not an approved authentication requirement.
 
             await expect(page).toHaveURL(practiceTestLoginData.loginUrl)
             await expect(loginPage.errorMessage).toHaveText(practiceTestLoginData.usernameError)

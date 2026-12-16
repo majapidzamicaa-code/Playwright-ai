@@ -5,8 +5,9 @@ import {DashboardPage} from '../pages/DashboardPage'
 import {CartPage} from '../pages/CartPage'
 import { CheckoutPage} from '../pages/CheckoutPage'
 import { OrderConfirmationPage} from '../pages/OrderConfirmationPage'
+import { getBaseUrl, getTestCredentials } from '../utils/testEnvironment'
 
-test (" Verify successful product purchase", async ({page})=>{
+test('Verify successful purchase from cart to order confirmation', { tag: '@regression' }, async ({ page }) => {
 
     const loginPage = new LoginPage(page)
     const dashboardPage = new DashboardPage(page)
@@ -14,18 +15,17 @@ test (" Verify successful product purchase", async ({page})=>{
     const checkoutPage = new CheckoutPage(page)
     const orderConfirmationPage = new OrderConfirmationPage(page)
 
-    const emial = process.env.TEST_EMAIL!
-    const password = process.env.TEST_PASSWORD!
+    const { email, password } = getTestCredentials()
     const productName = 'ZARA COAT 3'
     const country = 'Germany'
 
-    await loginPage.lanchURL("https://rahulshettyacademy.com/client")
+    await loginPage.navigate(getBaseUrl())
 
-    await loginPage.loginIntoApplication(emial, password)
+    await loginPage.login(email, password)
 
     await expect(page).toHaveURL(/dashboard\/dash/)
 
-    await dashboardPage.addProductToChart(productName)
+    await dashboardPage.addProductToCart(productName)
 
     await dashboardPage.navigateToCart()
     await expect(cartPage.getProduct(productName)).toBeVisible()
@@ -36,9 +36,10 @@ test (" Verify successful product purchase", async ({page})=>{
 
     await checkoutPage.placeOrder()
 
-    await expect(orderConfirmationPage.confirmationMessage).toHaveText('Thank you for order.')
+    await expect(orderConfirmationPage.confirmationMessage).toHaveText('Thankyou for the order.')
 
     await expect(orderConfirmationPage.orderId).toBeVisible()
+    expect(await orderConfirmationPage.getOrderId()).not.toBe('')
 
     
 })

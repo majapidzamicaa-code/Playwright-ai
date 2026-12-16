@@ -1,31 +1,16 @@
 import { test, expect } from '@playwright/test'
 import { LoginPage } from '../pages/LoginPage'
+import { getBaseUrl, getTestCredentials } from '../utils/testEnvironment'
 
-let lp: LoginPage
-
-test.beforeEach(async ({ page }) => {
-
-    lp = new LoginPage(page)
-
-    await lp.lanchURL(process.env.baseURL!)
-
-})
-
-test("@smoke @regression Login into application using correct credentials", async () => {
-
-    await test.step("Login into application", async () => {
-
-        await lp.loginIntoApplication(
-            process.env.email!,
-            process.env.password!
-        )
-
+test('Verify successful login with environment-specific credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
+    const loginPage = new LoginPage(page)
+    const { email, password } = getTestCredentials()
+    await loginPage.navigate(getBaseUrl())
+    await test.step('Submit valid credentials', async () => {
+        await loginPage.login(email, password)
     })
-
-    await test.step("Validate if the login is successful or not", async () => {
-
-        await expect(lp.homePageIdentifier).toBeVisible()
-
+    await test.step('Verify successful authentication', async () => {
+        await expect(page).toHaveURL(/dashboard\/dash/)
+        await expect(loginPage.signOutButton).toBeVisible()
     })
-
 })

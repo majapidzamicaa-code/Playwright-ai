@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Page, Locator, expect } from '@playwright/test'
 
 export class SauceDemoLoginPage {
 
@@ -17,7 +17,8 @@ export class SauceDemoLoginPage {
     }
 
     async navigate(url: string) {
-        await this.page.goto(url)
+        await this.page.goto(url, { waitUntil: 'domcontentloaded' })
+        await expect(this.username).toBeVisible()
     }
 
     async login(username: string, password: string) {

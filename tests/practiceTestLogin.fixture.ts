@@ -1,23 +1,13 @@
-import { test as base } from '@playwright/test'
+import { test as base, expect } from '@playwright/test'
 import { PracticeTestLoginPage } from '../pages/PracticeTestLoginPage'
+import { practiceTestLoginData } from './practice-test-login/practice-test-login.data'
 
-type LoginFixtures = {
-    loginPage: PracticeTestLoginPage
-}
-
-export const test = base.extend<LoginFixtures>({
-
-    loginPage: async ({ page }, use) => {
-
+export const test = base.extend<{ authenticatedLoginPage: PracticeTestLoginPage }>({
+    authenticatedLoginPage: async ({ page }, use) => {
         const loginPage = new PracticeTestLoginPage(page)
-
         await loginPage.navigate()
-        await loginPage.enterUsername("student")
-        await loginPage.enterPassword("Password123")
-        await loginPage.clickSubmit()
-
+        await loginPage.login(practiceTestLoginData.validUsername, practiceTestLoginData.validPassword)
+        await expect(page).toHaveURL(practiceTestLoginData.successUrl)
         await use(loginPage)
-
     }
-
 })

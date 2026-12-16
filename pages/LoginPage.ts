@@ -1,36 +1,30 @@
 import { Page, Locator, expect } from '@playwright/test'
 
 export class LoginPage {
-
     private readonly page: Page
-    private readonly Email: Locator
-    private readonly password: Locator
+    private readonly emailInput: Locator
+    private readonly passwordInput: Locator
     private readonly submitButton: Locator
     public readonly errorMessage: Locator
-
-    public readonly homePageIdentifier: Locator
+    public readonly signOutButton: Locator
 
     constructor(page: Page) {
         this.page = page
-        this.Email = page.locator('#userEmail')
-        this.password = page.locator('#userPassword')
-        this.submitButton = page.getByRole('button', { name: 'login' })
+        this.emailInput = page.locator('#userEmail')
+        this.passwordInput = page.locator('#userPassword')
+        this.submitButton = page.getByRole('button', { name: 'Login' })
         this.errorMessage = page.locator('#toast-container')
-
-        this.homePageIdentifier = page.getByRole('button', { name: 'Sign Out' })
-
+        this.signOutButton = page.getByRole('button', { name: 'Sign Out' })
     }
 
-    async lanchURL(url: string) {
-        await this.page.goto(url)
-
+    async navigate(url: string): Promise<void> {
+        await this.page.goto(url, { waitUntil: 'domcontentloaded' })
+        await expect(this.emailInput).toBeVisible()
     }
 
-    async loginIntoApplication(email: string, password: string) {
-        await this.Email.fill(email)
-        await this.password.fill(password)
+    async login(email: string, password: string): Promise<void> {
+        await this.emailInput.fill(email)
+        await this.passwordInput.fill(password)
         await this.submitButton.click()
-
     }
-
 }

@@ -1,28 +1,24 @@
 import { test, expect } from '@playwright/test'
 import { LoginPage } from '../pages/LoginPage'
-import loginData  from '../testdata/login.json'
+import { getTestCredentials } from '../utils/testEnvironment'
+import loginData from '../testdata/login.json'
 
-let lp: LoginPage
+test.describe('Login using JSON test data', () => {
+    test('Verify successful login using JSON test data', async ({ page }) => {
+        const loginPage = new LoginPage(page)
+        const { email, password } = getTestCredentials()
+        await loginPage.navigate(loginData.url)
+        await loginPage.login(email, password)
+        await expect(page).toHaveURL(/dashboard\/dash/)
+        await expect(loginPage.signOutButton).toBeVisible()
+    })
 
-test.beforeEach(async ({ page }) => {
-
-    lp = new LoginPage(page)
-
-    await lp.lanchURL(loginData.url)
-
-})
-
-test ("Login into application using correct credentials", async ()=>{
-
-    await lp.loginIntoApplication(loginData.username, loginData.password)
-
-    await expect(lp.homePageIdentifier).toBeVisible()
-})
-
-test ("Login into application using incorrect credentials", async ()=>{
-
-    await lp.loginIntoApplication(loginData.username, loginData.incorrectPassword)
-
-    await expect(lp.errorMessage).toHaveText("Incorrect email or password.")
-    
+    test('Verify login is rejected with an incorrect password', async ({ page }) => {
+        const loginPage = new LoginPage(page)
+        const { email } = getTestCredentials()
+        await loginPage.navigate(loginData.url)
+        await loginPage.login(email, loginData.incorrectPassword)
+        await expect(loginPage.errorMessage).toHaveText('Incorrect email or password.')
+        await expect(loginPage.signOutButton).not.toBeVisible()
+    })
 })

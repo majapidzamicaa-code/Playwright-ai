@@ -2,14 +2,12 @@ import { Page, Locator } from '@playwright/test'
 
 export class SauceDemoInventoryPage {
 
-    private readonly page: Page
     private readonly inventoryItems: Locator
     private readonly cartLink: Locator
     public readonly pageTitle: Locator
     public readonly cartBadge: Locator
 
     constructor(page: Page) {
-        this.page = page
         this.inventoryItems = page.locator('.inventory_item')
         this.cartLink = page.locator('.shopping_cart_link')
         this.pageTitle = page.locator('.title')

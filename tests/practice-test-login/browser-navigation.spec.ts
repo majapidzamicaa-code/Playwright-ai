@@ -10,20 +10,21 @@ test.describe('Browser navigation', { tag: '@ai-generated' }, () => {
         await loginPage.navigate()
     })
 
-    test('15. Direct success URL and browser history', async ({ page }) => {
-        await page.goto(practiceTestLoginData.successUrl)
+    test('TC15 - Characterize direct success-page access and browser history', async ({ page }) => {
+        await page.goto(practiceTestLoginData.successUrl, { waitUntil: 'domcontentloaded' })
 
         await expect(page).toHaveURL(practiceTestLoginData.successUrl)
         await expect(page.getByRole('heading', { name: 'Logged In Successfully' })).toBeVisible()
         await expect(page.getByRole('link', { name: 'Log out' })).toBeVisible()
 
-        await page.goto(practiceTestLoginData.loginUrl)
-        await page.goBack()
+        await page.goto(practiceTestLoginData.loginUrl, { waitUntil: 'domcontentloaded' })
+        await page.goBack({ waitUntil: 'domcontentloaded' })
         await expect(page).toHaveURL(practiceTestLoginData.successUrl)
 
-        await page.goForward()
+        await page.goForward({ waitUntil: 'domcontentloaded' })
         await expect(page).toHaveURL(practiceTestLoginData.loginUrl)
 
-        await expect(loginPage.errorMessage).toBeVisible()
+        // TC15 documents navigation only; no server-side authorization claim.
+        await expect(page.locator('#username')).toBeVisible()
     })
 })

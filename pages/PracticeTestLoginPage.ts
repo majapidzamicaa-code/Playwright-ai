@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Page, Locator, expect } from '@playwright/test'
 
 export class PracticeTestLoginPage {
 
@@ -23,7 +23,9 @@ export class PracticeTestLoginPage {
     }
 
     async navigate() {
-        await this.page.goto("https://practicetestautomation.com/practice-test-login/")
+        await this.page.goto("https://practicetestautomation.com/practice-test-login/", { waitUntil: 'domcontentloaded' })
+        await expect(this.username).toBeVisible()
+        await expect(this.password).toBeVisible()
     }
 
     async enterUsername(username: string) {
@@ -40,11 +42,18 @@ export class PracticeTestLoginPage {
        await this.submitButton.click()
     }
 
-    async loginIntoApplication(username: string, password: string) {
+    async login(username: string, password: string) {
 
        await this.enterUsername(username)
        await this.enterPassword(password)
        await this.clickSubmit()
     }
 
+    async pressEnterOnUsername() {
+        await this.username.press('Enter')
+    }
+
+    async pressEnterOnPassword() {
+        await this.password.press('Enter')
+    }
 }

@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test'
+import { parsePriceToCents } from '../utils/price'
 
 export class SauceDemoCheckoutOverviewPage {
 
@@ -22,5 +23,17 @@ export class SauceDemoCheckoutOverviewPage {
 
     async finishOrder() {
         await this.finishButton.click()
+    }
+
+    async getProductPrice(productName: string): Promise<number> {
+        return parsePriceToCents(await this.getProduct(productName).locator('.inventory_item_price').innerText())
+    }
+
+    async getTotals() {
+        return {
+            subtotal: parsePriceToCents(await this.itemTotal.innerText()),
+            tax: parsePriceToCents(await this.tax.innerText()),
+            total: parsePriceToCents(await this.total.innerText())
+        }
     }
 }

@@ -1,59 +1,44 @@
 import { Page, Locator } from '@playwright/test'
 
 export class DashboardPage {
-
-    private page: Page
     private readonly products: Locator
     private readonly cartButton: Locator
-
-    public homePageProductPrice: string | null
-    public readonly viewPageProductName: Locator
-    public readonly viewPageProductPrice: Locator
+    public readonly productDetailsName: Locator
+    public readonly productDetailsPrice: Locator
 
     constructor(page: Page) {
-
-        this.page = page
         this.products = page.locator('.card')
-        this.cartButton = page.getByRole('button', { name: 'Cart' })
+        this.cartButton = page.locator('button[routerlink="/dashboard/cart"]')
+        this.productDetailsName = page.locator('div.rtl-text h2')
+        this.productDetailsPrice = page.locator('div.rtl-text h3')
+    }
 
-        this.homePageProductPrice = ''
-        this.viewPageProductName = page.locator("div.rtl-text h2")
-        this.viewPageProductPrice = page.locator("div.rtl-text h3")
-
+    private getProductCard(productName: string): Locator {
+        return this.products.filter({ hasText: productName })
     }
 
     async getProductCount(): Promise<number> {
-
-        return await this.products.count()
-
+        return this.products.count()
     }
 
-    async addProductToChart(productname: string) {
+    async addProductToCart(productName: string): Promise<void> {
 
-        const product = this.products.filter({ hasText: productname })
-
-        await product.getByRole('button', { name: 'Add To Cart' }).click()
-
+        await this.getProductCard(productName)
+            .getByRole('button', { name: /add to cart/i })
+            .click()
     }
+
     async getProductPrice(productName: string): Promise<string> {
-
-        const product = this.products.filter({
-            hasText: productName
-        })
-
-        return await product.locator('.text-muted').innerText()
-
+        return (await this.getProductCard(productName).locator('.text-muted').innerText()).trim()
     }
 
-    async navigateToCart() {
+    async viewProduct(productName: string): Promise<void> {
+        await this.getProductCard(productName).getByRole('button', {
+            name: 'View', exact: true
+        }).click()
+    }
 
+    async navigateToCart(): Promise<void> {
         await this.cartButton.click()
-
-    }
-
-    async searchProduct(productName: string, index: number){
-        this.homePageProductPrice= await this.products.filter({hasText: productName}).locator("div.text-muted").textContent()
-        await this.products.filter({hasText:productName}).locator("button").nth(index).click()
-
     }
 }

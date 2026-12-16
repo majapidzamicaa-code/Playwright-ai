@@ -1,36 +1,44 @@
-import {test, expect} from "@playwright/test"
+import { test, expect } from '@playwright/test'
 
-test ("Popunavanje formulara", async({page})=>{
+test.beforeEach(async ({ page }) => {
+    await page.goto('https://testautomationpractice.blogspot.com/', { waitUntil: 'domcontentloaded' })
+})
 
-    await page.goto("https://testautomationpractice.blogspot.com/")
+test('Verify text input fields accept entered values', async ({ page }) => {
+    for (const [placeholder, value] of [
+        ['Enter Name', 'QA Test User'], ['Enter EMail', 'qa@example.com'], ['Enter Phone', '1234567890']
+    ]) {
+        const field = page.getByPlaceholder(placeholder)
+        await field.fill(value)
+        await expect(field).toHaveValue(value)
+    }
+    await page.locator('#textarea').fill('Test address')
+    await expect(page.locator('#textarea')).toHaveValue('Test address')
+})
 
-    await page.getByPlaceholder("Enter Name").fill("Marija")
-    await expect(page.getByPlaceholder('Enter Name')).toHaveValue("Marija")
+test('Verify radio button selection is mutually exclusive', async ({ page }) => {
+    const female = page.locator('input[type="radio"][value="female"]')
+    const male = page.locator('input[type="radio"][value="male"]')
+    await male.check()
+    await expect(male).toBeChecked()
+    await female.check()
+    await expect(female).toBeChecked()
+    await expect(male).not.toBeChecked()
+})
 
-    await page.getByPlaceholder("Enter EMail").fill("qa@example.com")
-    await expect(page.getByPlaceholder('Enter EMail')).toHaveValue("qa@example.com")
+test('Verify checkboxes can be selected and deselected', async ({ page }) => {
+    const monday = page.locator('input[type="checkbox"][value="monday"]')
+    const friday = page.locator('input[type="checkbox"][value="friday"]')
+    await monday.check()
+    await friday.check()
+    await expect(monday).toBeChecked()
+    await expect(friday).toBeChecked()
+    await monday.uncheck()
+    await expect(monday).not.toBeChecked()
+    await expect(friday).toBeChecked()
+})
 
-    await page.getByPlaceholder("Enter Phone").fill("1234567890")
-    await expect(page.getByPlaceholder('Enter Phone')).toHaveValue("1234567890")
-
-    await page.locator('#textarea').fill("Minhen")
-    await expect(page.locator('#textarea')).toHaveValue("Minhen")
-
-    await page.locator('input[type="radio"][value="female"]').check()
-    await expect(page.locator('input[type="radio"][value="female"]')).toBeChecked()
-    await expect(page.locator('input[type="radio"][value="male"]')).not.toBeChecked()
-
-    await page.locator('input[type="checkbox"][value="monday"]').check()
-    await page.locator('input[type="checkbox"][value="friday"]').check()
-
-    await expect(page.locator('input[type="checkbox"][value="monday"]')).toBeChecked()
-    await expect(page.locator('input[type="checkbox"][value="friday"]')).toBeChecked()
-
-    await page.locator('input[type="checkbox"][value="monday"]').click()
-    await expect(page.locator('input[type="checkbox"][value="monday"]')).not.toBeChecked()
-
-    await page.locator('#country').selectOption({value:'germany'})
+test('Verify country selection from dropdown', async ({ page }) => {
+    await page.locator('#country').selectOption({ value: 'germany' })
     await expect(page.locator('#country')).toHaveValue('germany')
-
-
 })

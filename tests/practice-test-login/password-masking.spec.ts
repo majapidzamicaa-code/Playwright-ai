@@ -10,8 +10,9 @@ test.describe('Password masking', { tag: '@ai-generated' }, () => {
         await loginPage.navigate()
     })
 
-    test('11. Password field masking', async ({ page }) => {
+    test('TC11 - Verify password input masks entered characters', async ({ page }) => {
         const password = page.locator('#password')
+        await expect(password).toBeVisible()
         await loginPage.enterPassword(practiceTestLoginData.validPassword)
 
         await expect(password).toHaveAttribute('type', 'password')

@@ -12,7 +12,8 @@
     "regressionTest": "npx playwright test -g @regression",
     "aiLoginTest": "npx playwright test -g @ai-generated",
     "aiCheckoutTest": "npx playwright test -g @ai-saucedemo",
-    "test:ci": "npx playwright test -g \"@regression|@ai-generated|@ai-saucedemo\""
+    "test:ci": "npx playwright test -g \"@regression|@ai-generated|@ai-saucedemo\"",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
@@ -22,7 +23,8 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "allure-commandline": "^2.46.2",
-    "allure-playwright": "^3.16.0"
+    "allure-playwright": "^3.16.0",
+    "typescript": "^5.8.3"
   },
   "dependencies": {
     "dotenv": "^18.0.10"

@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test'
+import { parsePriceToCents } from '../utils/price'
 
 export class SauceDemoCartPage {
 
@@ -16,5 +17,9 @@ export class SauceDemoCartPage {
 
     async proceedToCheckout() {
         await this.checkoutButton.click()
+    }
+
+    async getProductPrice(productName: string): Promise<number> {
+        return parsePriceToCents(await this.getProduct(productName).locator('.inventory_item_price').innerText())
     }
 }

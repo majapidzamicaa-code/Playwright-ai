@@ -11,31 +11,32 @@ test.beforeEach(async ({page})=>{
 
 })
 
-test ("Positive Login", async ({page})=>{
+test ("Verify successful login with valid credentials", async ({page})=>{
 
-    await loginPage.loginIntoApplication("student","Password123")
+    await loginPage.login("student","Password123")
 
     await expect(loginPage.successHeading).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Log out' })).toBeVisible()
     await expect(page).toHaveURL("https://practicetestautomation.com/logged-in-successfully/")
 
 })
 
-test ("Invalid Username", async ()=>{
+test ("Verify login is rejected with an invalid username", async ({ page })=>{
 
-    await loginPage.loginIntoApplication("wrongUser","Password123")
+    await loginPage.login("wrongUser","Password123")
 
+    await expect(page).toHaveURL('https://practicetestautomation.com/practice-test-login/')
     await expect(loginPage.errorMessage).toHaveText("Your username is invalid!")
 
 
 })
 
-test ("Invalid Password", async ()=>{
+test ("Verify login is rejected with an invalid password", async ({ page })=>{
 
-    await loginPage.loginIntoApplication("student","wrongPassword")
+    await loginPage.login("student","wrongPassword")
 
+    await expect(page).toHaveURL('https://practicetestautomation.com/practice-test-login/')
     await expect(loginPage.errorMessage).toHaveText("Your password is invalid!")
 
 
 })
-
-

@@ -2,14 +2,12 @@ import { Page, Locator } from '@playwright/test'
 
 export class CheckoutPage {
 
-    private readonly page: Page
     private readonly countryInput: Locator
     private readonly countryOptions: Locator
     private readonly placeOrderButton: Locator
 
     constructor(page: Page) {
 
-        this.page = page
 
         this.countryInput = page.getByPlaceholder(
             'Select Country'
@@ -21,14 +19,16 @@ export class CheckoutPage {
 
     }
 
-    async selectCountry(country: string) {
+    async selectCountry(country: string): Promise<void> {
+        await this.countryInput.fill('')
 
-        await this.countryInput.fill(country)
+        await this.countryInput.pressSequentially(country, {
+            delay: 100
+        })
 
-        await this.countryOptions.getByText(country, {
-            exact: true
+        await this.countryOptions.filter({
+            hasText: country
         }).click()
-
     }
 
     async placeOrder() {

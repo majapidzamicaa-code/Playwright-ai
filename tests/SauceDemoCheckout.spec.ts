@@ -32,9 +32,12 @@ test.describe('SauceDemo checkout', { tag: '@ai-saucedemo' }, () => {
         await expect(inventoryPage.pageTitle).toHaveText('Products')
     })
 
-    test('Complete checkout for Sauce Labs Backpack', async ({ page }) => {
+    test('Verify successful checkout and accurate pricing for Sauce Labs Backpack', async ({ page }) => {
         await inventoryPage.selectProduct(sauceDemoData.productName)
         await expect(productPage.productName).toHaveText(sauceDemoData.productName)
+
+        const productPrice = await productPage.getPrice()
+        expect(productPrice).toBeGreaterThan(0)
 
         await productPage.addToCart()
         await expect(productPage.removeFromCartButton).toBeVisible()
@@ -42,6 +45,7 @@ test.describe('SauceDemo checkout', { tag: '@ai-saucedemo' }, () => {
 
         await inventoryPage.openCart()
         await expect(cartPage.getProduct(sauceDemoData.productName)).toBeVisible()
+        expect(await cartPage.getProductPrice(sauceDemoData.productName)).toBe(productPrice)
         await cartPage.proceedToCheckout()
 
         const checkoutInformation = {
@@ -58,6 +62,12 @@ test.describe('SauceDemo checkout', { tag: '@ai-saucedemo' }, () => {
         await expect(checkoutOverviewPage.itemTotal).toBeVisible()
         await expect(checkoutOverviewPage.tax).toBeVisible()
         await expect(checkoutOverviewPage.total).toBeVisible()
+
+        expect(await checkoutOverviewPage.getProductPrice(sauceDemoData.productName)).toBe(productPrice)
+        const { subtotal, tax, total } = await checkoutOverviewPage.getTotals()
+        expect(subtotal).toBe(productPrice)
+        expect(tax).toBeGreaterThanOrEqual(0)
+        expect(total).toBe(subtotal + tax)
 
         await checkoutOverviewPage.finishOrder()
         await expect(orderCompletePage.confirmationMessage)
