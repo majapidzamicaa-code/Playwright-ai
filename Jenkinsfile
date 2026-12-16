@@ -37,7 +37,7 @@ pipeline {
                 'playwright-report/**,allure-results/**,test-results/**',
                 allowEmptyArchive: true
 
-            publishHTML(target: [
+        publishHTML(target: [
             reportDir: 'playwright-report',
             reportFiles: 'index.html',
             reportName: 'Playwright Report',
@@ -47,6 +47,7 @@ pipeline {
         ])
 
         allure(
+            commandline: 'Allure2',
             includeProperties: false,
             jdk: '',
             results: [[path: 'allure-results']]
