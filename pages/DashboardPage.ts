@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Page, Locator, expect } from '@playwright/test'
 
 export class DashboardPage {
     private readonly products: Locator
@@ -6,7 +6,7 @@ export class DashboardPage {
     public readonly productDetailsName: Locator
     public readonly productDetailsPrice: Locator
 
-    constructor(page: Page) {
+    constructor(private readonly page: Page) {
         this.products = page.locator('.card')
         this.cartButton = page.locator('button[routerlink="/dashboard/cart"]')
         this.productDetailsName = page.locator('div.rtl-text h2')
@@ -26,6 +26,10 @@ export class DashboardPage {
         await this.getProductCard(productName)
             .getByRole('button', { name: /add to cart/i })
             .click()
+
+        await expect(this.page.getByText('Product Added To Cart', {
+            exact: true
+        })).toBeVisible()
     }
 
     async getProductPrice(productName: string): Promise<string> {
